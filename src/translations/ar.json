@@ -1,0 +1,81 @@
+{
+  "status": {
+    "cleaning": "تنظيف",
+    "auto": "تنظيف تلقائي",
+    "spot": "تنظيف موضعي",
+    "edge": "تنظيف الحواف",
+    "single_room": "تنظيف غرفة واحدة",
+    "paused": "متوقف مؤقتًا",
+    "idle": "خامل",
+    "stop": "متوقف",
+    "charging": "قيد الشحن",
+    "returning": "عائد إلى القاعدة",
+    "returning_home": "عائد إلى القاعدة",
+    "docked": "في القاعدة",
+    "unknown": "غير معروف",
+    "offline": "غير متصل",
+    "error": "خطأ",
+    "charger_disconnected": "الشاحن مفصول",
+    "remote_control_active": "التحكم عن بُعد نشط",
+    "manual_mode": "الوضع اليدوي",
+    "shutting_down": "جارٍ الإيقاف",
+    "updating": "جارٍ التحديث",
+    "going_to_target": "في الطريق إلى الهدف",
+    "zoned_cleaning": "تنظيف منطقة محددة",
+    "segment_cleaning": "تنظيف الأقسام"
+  },
+  "source": {
+    "gentle": "لطيف",
+    "silent": "صامت",
+    "standard": "قياسي",
+    "medium": "متوسط",
+    "turbo": "توربو",
+    "normal": "عادي",
+    "max": "أقصى",
+    "max_plus": "أقصى+",
+    "high": "مرتفع",
+    "strong": "قوي",
+    "quiet": "هادئ",
+    "auto": "تلقائي",
+    "balanced": "متوازن",
+    "custom": "مخصص",
+    "off": "متوقف"
+  },
+  "common": {
+    "name": "بطاقة المكنسة",
+    "description": "تتيح لك بطاقة المكنسة التحكم في مكنستك الروبوتية.",
+    "start": "تنظيف",
+    "continue": "متابعة",
+    "pause": "إيقاف مؤقت",
+    "stop": "إيقاف",
+    "return_to_base": "العودة إلى القاعدة",
+    "locate": "تحديد موقع المكنسة",
+    "not_available": "المكنسة غير متاحة"
+  },
+  "error": {
+    "invalid_config": "إعدادات غير صالحة",
+    "missing_entity": "تحديد الكيان مطلوب!"
+  },
+  "warning": {
+    "actions_array": "تحذير: الخيار 'actions' مخصص لتجاوز الإجراءات الافتراضية للأزرار الموجودة. إذا كنت تقصد إضافة إجراءات إضافية، فاستخدم الخيار 'shortcuts' بدلًا منه."
+  },
+  "editor": {
+    "entity": "الكيان (مطلوب)",
+    "battery_entity": "كيان البطارية (اختياري)",
+    "map": "كاميرا الخريطة (اختياري)",
+    "image": "الصورة (اختياري)",
+    "compact_view": "عرض مضغوط",
+    "compact_view_aria_label_on": "تفعيل العرض المضغوط",
+    "compact_view_aria_label_off": "تعطيل العرض المضغوط",
+    "show_name": "إظهار الاسم",
+    "show_name_aria_label_on": "تفعيل إظهار الاسم",
+    "show_name_aria_label_off": "تعطيل إظهار الاسم",
+    "show_status": "إظهار الحالة",
+    "show_status_aria_label_on": "تفعيل إظهار الحالة",
+    "show_status_aria_label_off": "تعطيل إظهار الحالة",
+    "show_toolbar": "إظهار شريط الأدوات",
+    "show_toolbar_aria_label_on": "تفعيل إظهار شريط الأدوات",
+    "show_toolbar_aria_label_off": "تعطيل إظهار شريط الأدوات",
+    "code_only_note": "ملاحظة: خيارات الإجراءات والإحصاءات متاحة فقط عبر محرر الكود."
+  }
+}

@@ -237,6 +237,7 @@ This card supports translations. Please, help to add more translations and impro
 - 日本語 (Japanese)
 - Srpski (Serbian - Latin)
 - Српски (Serbian - Cyrillic)
+- العربية (Arabic)
 - [_Your language?_][add-translation]
 
 ## Supported models
