@@ -60,10 +60,12 @@ export interface VacuumCardShortcut {
   target?: HassServiceTarget;
 }
 
+export type VacuumCardMapConfig = string | Record<string, string | false>;
+
 export interface VacuumCardConfig {
   entity: string;
   battery_entity: string;
-  map: string;
+  map: VacuumCardMapConfig;
   map_refresh: number;
   image: string;
   show_name: boolean;
