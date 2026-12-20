@@ -60,6 +60,11 @@ export interface VacuumCardShortcut {
   target?: HassServiceTarget;
 }
 
+export interface VacuumCardSelect {
+  entity_id: string;
+  icon?: string;
+}
+
 export interface VacuumCardConfig {
   entity: string;
   battery_entity: string;
@@ -73,6 +78,7 @@ export interface VacuumCardConfig {
   stats: Record<string, VacuumCardStat[]>;
   actions: Record<string, VacuumCardAction>;
   shortcuts: VacuumCardShortcut[];
+  selects: VacuumCardSelect[];
 }
 
 export interface VacuumServiceCallParams {

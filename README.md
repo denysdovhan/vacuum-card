@@ -57,7 +57,7 @@ This card can be configured using Lovelace UI editor.
 5. Choose `entity`.
 6. Now you should see the preview of the card!
 
-_Sorry, no support for `actions`, `shortcuts` and `stats` in visual config yet._
+_Sorry, no support for `actions`, `shortcuts`, `stats` and `selects` in visual config yet._
 
 Typical example of using this card in YAML config would look like this:
 
@@ -92,6 +92,10 @@ stats:
     - attribute: cleaning_time
       unit: minutes
       subtitle: Cleaning time
+selects:
+  - entity_id: select.vacuum_mop_intensity
+    icon: 'mdi:water'
+  - entity_id: select.vacuum_mop_mode
 shortcuts:
   - name: Clean living room
     service: script.clean_living_room
@@ -121,6 +125,7 @@ Here is what every option means:
 | `stats`          | `object`  | Optional     | Custom per state stats for your vacuum cleaner                                                            |
 | `actions`        | `object`  | Optional     | Override default actions behavior with service invocations.                                               |
 | `shortcuts`      |  `array`  | Optional     | List of shortcuts shown at the right bottom part of the card with custom actions for your vacuum cleaner. |
+| `selects`        |  `array`  | Optional     | List of `select` entities shown as dropdowns next to the fan speed, i.e. mop intensity or cleaning mode.  |
 
 ### `stats` object
 
@@ -154,6 +159,15 @@ You can defined [custom scripts][ha-scripts] for custom actions i.e cleaning spe
 | `target`       | `object` | Optional | A `HassServiceTarget`, to define a target for the current service call. |
 | `icon`         | `string` | Optional | Any icon for action button.                                             |
 | `service_data` | `object` | Optional | `service_data` for `service` call                                       |
+
+### `selects` object
+
+Many integrations expose extra vacuum settings, like mop intensity, water level or cleaning mode, as separate `select` (or `input_select`) entities. Add them with the `selects` option to change them from the card header, the same way as the fan speed.
+
+| Name        |   Type   | Default      | Description                                                          |
+| ----------- | :------: | ------------ | -------------------------------------------------------------------- |
+| `entity_id` | `string` | **Required** | An entity_id within the `select` or `input_select` domain.           |
+| `icon`      | `string` | Optional     | Icon shown next to the selected option. Defaults to the entity icon. |
 
 ## Theming
 

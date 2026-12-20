@@ -53,7 +53,8 @@ ha-card {
     align-items: center;
     gap: 4px;
 
-    & ha-icon {
+    & ha-icon,
+    & ha-state-icon {
       --mdc-icon-size: 18px;
     }
   }
