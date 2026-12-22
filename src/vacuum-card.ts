@@ -395,6 +395,19 @@ export class VacuumCard extends LitElement {
           return nothing;
         }
 
+        // Round numeric stats with more than 2 decimals (e.g. 16.8177777777778
+        // from unit conversions like seconds to hours) to 1 decimal, avoiding a
+        // flash of the raw value before ha-template renders value_template.
+        if (state !== '' && state.includes('.')) {
+          const decimals = state.split('.')[1].length;
+          if (decimals > 2) {
+            const num = Number(state);
+            if (!Number.isNaN(num)) {
+              state = String(Math.round(num * 10) / 10);
+            }
+          }
+        }
+
         const value = html`
           <ha-template
             hass=${this.hass}

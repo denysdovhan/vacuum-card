@@ -147,6 +147,8 @@ You can use any attribute of vacuum or even any entity by `entity_id` to display
 | `unit`           | `string` | Optional | Unit of measure, i.e. `hours`.                                                                       |
 | `subtitle`       | `string` | Optional | Friendly name of the stat, i.e. `Filter`.                                                            |
 
+> **Note**: Numeric stat values with more than 2 decimal places (e.g. `16.8177777777778`) are automatically rounded to 1 decimal place to avoid flashing the raw value before `value_template` is rendered.
+
 ### `actions` object
 
 You can defined service invocations to override default actions behavior. Available actions to override are `start`, `pause`, `resume`, `stop`, `locate` and `return_to_base`.
