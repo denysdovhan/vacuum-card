@@ -106,21 +106,34 @@ shortcuts:
 
 Here is what every option means:
 
-| Name             |   Type    | Default      | Description                                                                                               |
-| ---------------- | :-------: | ------------ | --------------------------------------------------------------------------------------------------------- |
-| `type`           | `string`  | **Required** | `custom:vacuum-card`                                                                                      |
-| `entity`         | `string`  | **Required** | An entity_id within the `vacuum` domain.                                                                  |
-| `battery_entity` | `string`  | Optional     | An entity_id within the `sensor` domain to display battery state and icon.                                |
-| `map`            | `string`  | Optional     | An entity_id within the `camera` domain, for streaming live vacuum map.                                   |
-| `map_refresh`    | `integer` | `5`          | Update interval for map camera in seconds                                                                 |
-| `image`          | `string`  | `default`    | Path to image of your vacuum cleaner. Better to have `png` or `svg`.                                      |
-| `show_name`      | `boolean` | `true`       | Show friendly name of the vacuum.                                                                         |
-| `show_status`    | `boolean` | `true`       | Show status of the vacuum.                                                                                |
-| `show_toolbar`   | `boolean` | `true`       | Show toolbar with actions.                                                                                |
-| `compact_view`   | `boolean` | `false`      | Compact view without image.                                                                               |
-| `stats`          | `object`  | Optional     | Custom per state stats for your vacuum cleaner                                                            |
-| `actions`        | `object`  | Optional     | Override default actions behavior with service invocations.                                               |
-| `shortcuts`      |  `array`  | Optional     | List of shortcuts shown at the right bottom part of the card with custom actions for your vacuum cleaner. |
+| Name             |         Type         | Default      | Description                                                                                                                 |
+| ---------------- | :------------------: | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `type`           |       `string`       | **Required** | `custom:vacuum-card`                                                                                                        |
+| `entity`         |       `string`       | **Required** | An entity_id within the `vacuum` domain.                                                                                    |
+| `battery_entity` |       `string`       | Optional     | An entity_id within the `sensor` domain to display battery state and icon.                                                  |
+| `map`            | `string` or `object` | Optional     | An entity_id within the `camera` domain, for streaming live vacuum map. Can also map vacuum states to entities (see below). |
+| `map_refresh`    |      `integer`       | `5`          | Update interval for map camera in seconds                                                                                   |
+| `image`          |       `string`       | `default`    | Path to image of your vacuum cleaner. Better to have `png` or `svg`.                                                        |
+| `show_name`      |      `boolean`       | `true`       | Show friendly name of the vacuum.                                                                                           |
+| `show_status`    |      `boolean`       | `true`       | Show status of the vacuum.                                                                                                  |
+| `show_toolbar`   |      `boolean`       | `true`       | Show toolbar with actions.                                                                                                  |
+| `compact_view`   |      `boolean`       | `false`      | Compact view without image.                                                                                                 |
+| `stats`          |       `object`       | Optional     | Custom per state stats for your vacuum cleaner                                                                              |
+| `actions`        |       `object`       | Optional     | Override default actions behavior with service invocations.                                                                 |
+| `shortcuts`      |       `array`        | Optional     | List of shortcuts shown at the right bottom part of the card with custom actions for your vacuum cleaner.                   |
+
+### `map` per state
+
+By default the `map` (when set) is shown regardless of the vacuum state. You can instead map each vacuum state to a map entity, or to `false` to hide the map in that state:
+
+```yaml
+map:
+  cleaning: camera.vacuum_map
+  returning: camera.vacuum_map
+  default: false
+```
+
+When the current state has no entry, the `default` entry is used. `false` hides the map and falls back to `image`.
 
 ### `stats` object
 
@@ -133,6 +146,8 @@ You can use any attribute of vacuum or even any entity by `entity_id` to display
 | `value_template` | `string` | Optional | Jinja2 template returning a value. `value` variable represents the `entity_id` or `attribute` state. |
 | `unit`           | `string` | Optional | Unit of measure, i.e. `hours`.                                                                       |
 | `subtitle`       | `string` | Optional | Friendly name of the stat, i.e. `Filter`.                                                            |
+
+> **Note**: Numeric stat values with more than 2 decimal places (e.g. `16.8177777777778`) are automatically rounded to 1 decimal place to avoid flashing the raw value before `value_template` is rendered.
 
 ### `actions` object
 
