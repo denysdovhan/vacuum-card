@@ -30,5 +30,6 @@ export default function buildConfig(
     stats: config.stats ?? {},
     actions: config.actions ?? {},
     shortcuts: config.shortcuts ?? [],
+    selects: config.selects ?? [],
   };
 }

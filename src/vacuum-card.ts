@@ -99,7 +99,18 @@ export class VacuumCard extends LitElement {
   }
 
   public shouldUpdate(changedProps: PropertyValues): boolean {
-    return hasConfigOrEntityChanged(this, changedProps, false);
+    if (hasConfigOrEntityChanged(this, changedProps, false)) {
+      return true;
+    }
+
+    const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
+    return (
+      !!oldHass &&
+      this.config.selects.some(
+        ({ entity_id }) =>
+          oldHass.states[entity_id] !== this.hass.states[entity_id],
+      )
+    );
   }
 
   protected updated(changedProps: PropertyValues) {
@@ -178,6 +189,21 @@ export class VacuumCard extends LitElement {
     );
   }
 
+  private handleSelect(entityId: string) {
+    return (e: CustomEvent<{ item?: { value?: string } }>): void => {
+      const option = e.detail.item?.value;
+      if (!option) {
+        return;
+      }
+
+      const [domain] = entityId.split('.');
+      this.hass.callService(domain, 'select_option', {
+        entity_id: entityId,
+        option,
+      });
+    };
+  }
+
   private renderDropdown({
     icon,
     value,
@@ -185,13 +211,15 @@ export class VacuumCard extends LitElement {
     onSelect,
     formatLabel,
     ariaLabel,
+    stateObj,
   }: {
-    icon: string;
+    icon?: string;
     value: string;
     options: string[];
     onSelect: (e: CustomEvent<{ item?: { value?: string } }>) => void;
     formatLabel: (value: string) => string;
     ariaLabel?: string;
+    stateObj?: HassEntity;
   }): Template {
     const selectedLabel = formatLabel(value);
 
@@ -203,7 +231,14 @@ export class VacuumCard extends LitElement {
             slot="trigger"
             aria-label=${ariaLabel ?? selectedLabel}
           >
-            <ha-icon icon=${icon}></ha-icon>
+            ${
+              icon
+                ? html`<ha-icon icon=${icon}></ha-icon>`
+                : html`<ha-state-icon
+                    .hass=${this.hass}
+                    .stateObj=${stateObj}
+                  ></ha-state-icon>`
+            }
             <span class="tip-title">${selectedLabel}</span>
             <ha-icon
               class="dropdown-trigger-arrow"
@@ -263,6 +298,33 @@ export class VacuumCard extends LitElement {
       formatLabel: (value: string) =>
         localize(`source.${value.toLowerCase()}`) ?? value,
       ariaLabel: localize('source.fan_speed') || 'Fan speed',
+    });
+  }
+
+  private renderSelects(): Template[] {
+    // Available since HA 2023.9; not yet in custom-card-helpers types.
+    const hass = this.hass as HomeAssistant & {
+      formatEntityState?: (stateObj: HassEntity, state?: string) => string;
+    };
+
+    return this.config.selects.map(({ entity_id, icon }) => {
+      const entity = this.hass.states[entity_id];
+      const options = entity?.attributes.options;
+
+      if (!Array.isArray(options) || options.length === 0) {
+        return nothing;
+      }
+
+      return this.renderDropdown({
+        icon,
+        stateObj: entity,
+        value: entity.state,
+        options,
+        onSelect: this.handleSelect(entity_id),
+        formatLabel: (value: string) =>
+          hass.formatEntityState?.(entity, value) ?? value,
+        ariaLabel: entity.attributes.friendly_name,
+      });
     });
   }
 
@@ -414,9 +476,11 @@ export class VacuumCard extends LitElement {
 
     return html`
       <div class="status">
-        ${this.requestInProgress
-          ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
-          : nothing}
+        ${
+          this.requestInProgress
+            ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
+            : nothing
+        }
         <span class="status-text" alt=${localizedStatus}>
           ${localizedStatus}
         </span>
@@ -567,7 +631,8 @@ export class VacuumCard extends LitElement {
         <div class="preview">
           <div class="header">
             <div class="tips">
-              ${this.renderSource()} ${this.renderBattery()}
+              ${this.renderSource()} ${this.renderSelects()}
+              ${this.renderBattery()}
             </div>
             <ha-icon-button
               class="more-info"
