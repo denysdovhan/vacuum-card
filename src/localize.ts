@@ -2,6 +2,7 @@
 // https://github.com/custom-cards/boilerplate-card/blob/master/src/localize/localize.ts
 
 // Sorted alphabetically
+import * as ar from './translations/ar.json';
 import * as ca from './translations/ca.json';
 import * as cn from './translations/cn.json';
 import * as cs from './translations/cs.json';
@@ -41,6 +42,7 @@ type Translations = {
 };
 
 const languages: Record<string, Translations> = {
+  ar,
   ca,
   cn,
   cs,
