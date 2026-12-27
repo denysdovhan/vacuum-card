@@ -79,7 +79,34 @@ export class VacuumCard extends LitElement {
     if (!this.hass || !this.config.map) {
       return null;
     }
-    return this.hass.states[this.config.map];
+
+    const entityId = this.getMapEntityId(this.entity.state);
+    if (!entityId) {
+      return null;
+    }
+
+    return this.hass.states[entityId];
+  }
+
+  private getMapEntityId(state: VacuumEntityState): string | undefined {
+    const map = this.config.map;
+
+    if (typeof map === 'string') {
+      return map || undefined;
+    }
+
+    const entry = state in map ? map[state] : map.default;
+    return entry === false ? undefined : entry;
+  }
+
+  private hasMapConfig(): boolean {
+    const map = this.config.map;
+
+    if (typeof map === 'string') {
+      return map !== '';
+    }
+
+    return Object.values(map).some((value) => value !== false);
   }
 
   get batteryEntity(): VacuumBatteryEntity | null {
@@ -114,7 +141,7 @@ export class VacuumCard extends LitElement {
 
   public connectedCallback() {
     super.connectedCallback();
-    if (!this.config.compact_view && this.map) {
+    if (!this.config.compact_view && this.hasMapConfig()) {
       this.requestUpdate();
       this.thumbUpdater = setInterval(
         () => this.requestUpdate(),
@@ -125,7 +152,7 @@ export class VacuumCard extends LitElement {
 
   public disconnectedCallback() {
     super.disconnectedCallback();
-    if (this.map && this.thumbUpdater) {
+    if (this.hasMapConfig() && this.thumbUpdater) {
       clearInterval(this.thumbUpdater);
     }
   }
@@ -321,13 +348,14 @@ export class VacuumCard extends LitElement {
       return nothing;
     }
 
-    if (this.map) {
-      return this.map && this.map.attributes.entity_picture
+    const mapEntity = this.map;
+    if (mapEntity) {
+      return mapEntity.attributes.entity_picture
         ? html`
             <img
               class="map"
-              src="${this.map.attributes.entity_picture}&v=${Date.now()}"
-              @click=${() => this.handleMore(this.config.map)}
+              src="${mapEntity.attributes.entity_picture}&v=${Date.now()}"
+              @click=${() => this.handleMore(mapEntity.entity_id)}
             />
           `
         : nothing;
@@ -414,9 +442,11 @@ export class VacuumCard extends LitElement {
 
     return html`
       <div class="status">
-        ${this.requestInProgress
-          ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
-          : nothing}
+        ${
+          this.requestInProgress
+            ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
+            : nothing
+        }
         <span class="status-text" alt=${localizedStatus}>
           ${localizedStatus}
         </span>
