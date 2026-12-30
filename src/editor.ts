@@ -147,6 +147,7 @@ export class VacuumCardEditor extends LitElement implements LovelaceCardEditor {
             .selector=${nameSelector(this.hass)}
             .value=${this.config.name}
             .context=${{ entity: this.config.entity }}
+            .required=${false}
             @value-changed=${this.nameChanged}
           ></ha-selector>
         </div>
