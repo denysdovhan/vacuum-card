@@ -106,22 +106,22 @@ shortcuts:
 
 Here is what every option means:
 
-| Name             |       Type        | Default      | Description                                                                                                                                                               |
-| ---------------- | :---------------: | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`           |     `string`      | **Required** | `custom:vacuum-card`                                                                                                                                                      |
-| `entity`         |     `string`      | **Required** | An entity_id within the `vacuum` domain.                                                                                                                                  |
-| `battery_entity` |     `string`      | Optional     | An entity_id within the `sensor` domain to display battery state and icon.                                                                                                |
-| `map`            |     `string`      | Optional     | An entity_id within the `camera` domain, for streaming live vacuum map.                                                                                                   |
-| `map_refresh`    |     `integer`     | `5`          | Update interval for map camera in seconds                                                                                                                                 |
-| `image`          |     `string`      | `default`    | Path to image of your vacuum cleaner. Better to have `png` or `svg`.                                                                                                      |
-| `name`           | `string` / `list` | Optional     | Custom name for the vacuum, also available in the visual editor. Accepts a [structured name](#structured-names) on Home Assistant 2026.4+. Defaults to the entity's name. |
-| `show_name`      |     `boolean`     | `true`       | Show the name of the vacuum.                                                                                                                                              |
-| `show_status`    |     `boolean`     | `true`       | Show status of the vacuum.                                                                                                                                                |
-| `show_toolbar`   |     `boolean`     | `true`       | Show toolbar with actions.                                                                                                                                                |
-| `compact_view`   |     `boolean`     | `false`      | Compact view without image.                                                                                                                                               |
-| `stats`          |     `object`      | Optional     | Custom per state stats for your vacuum cleaner                                                                                                                            |
-| `actions`        |     `object`      | Optional     | Override default actions behavior with service invocations.                                                                                                               |
-| `shortcuts`      |      `array`      | Optional     | List of shortcuts shown at the right bottom part of the card with custom actions for your vacuum cleaner.                                                                 |
+| Name             |             Type             | Default      | Description                                                                                                                                                               |
+| ---------------- | :--------------------------: | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`           |           `string`           | **Required** | `custom:vacuum-card`                                                                                                                                                      |
+| `entity`         |           `string`           | **Required** | An entity_id within the `vacuum` domain.                                                                                                                                  |
+| `battery_entity` |           `string`           | Optional     | An entity_id within the `sensor` domain to display battery state and icon.                                                                                                |
+| `map`            |           `string`           | Optional     | An entity_id within the `camera` domain, for streaming live vacuum map.                                                                                                   |
+| `map_refresh`    |          `integer`           | `5`          | Update interval for map camera in seconds                                                                                                                                 |
+| `image`          |           `string`           | `default`    | Path to image of your vacuum cleaner. Better to have `png` or `svg`.                                                                                                      |
+| `name`           | `string` / `object` / `list` | Optional     | Custom name for the vacuum, also available in the visual editor. Accepts a [structured name](#structured-names) on Home Assistant 2026.4+. Defaults to the entity's name. |
+| `show_name`      |          `boolean`           | `true`       | Show the name of the vacuum.                                                                                                                                              |
+| `show_status`    |          `boolean`           | `true`       | Show status of the vacuum.                                                                                                                                                |
+| `show_toolbar`   |          `boolean`           | `true`       | Show toolbar with actions.                                                                                                                                                |
+| `compact_view`   |          `boolean`           | `false`      | Compact view without image.                                                                                                                                               |
+| `stats`          |           `object`           | Optional     | Custom per state stats for your vacuum cleaner                                                                                                                            |
+| `actions`        |           `object`           | Optional     | Override default actions behavior with service invocations.                                                                                                               |
+| `shortcuts`      |           `array`            | Optional     | List of shortcuts shown at the right bottom part of the card with custom actions for your vacuum cleaner.                                                                 |
 
 ### `stats` object
 
@@ -162,7 +162,7 @@ _Requires Home Assistant 2026.4 or later. On earlier versions a structured `name
 
 Home Assistant composes an entity's display name out of its registry context
 (entity, device, area, floor) rather than one `friendly_name` string. `name` can be
-a list of those parts instead of a plain string, so it keeps following renames and
+one of those parts or a list of them instead of a plain string, so it keeps following renames and
 matches what the built-in cards show:
 
 ```yaml
@@ -176,7 +176,7 @@ name:
 Available part types are `entity`, `device`, `parent_device` (Home Assistant
 2026.10+), `area`, `floor`, and `text` (a literal, written as
 `{type: text, text: 'Downstairs'}`). Parts that resolve to nothing are dropped.
-Leaving `name` out keeps the previous behaviour.
+Leaving `name` out uses Home Assistant's default name for the entity.
 
 See the [Home Assistant developer documentation](https://developers.home-assistant.io/docs/frontend/data#hassformatentitynamestateobj-name-options) for details.
 

@@ -22,7 +22,11 @@ function supportsEntityNames(hass: HomeAssistant): boolean {
   // A hass can report a recent version without carrying the helper (a test
   // harness, or a hass that has not finished initialising), and calling it
   // then throws - so the version gate alone is not enough.
-  if (!hass || typeof (hass as { formatEntityName?: unknown }).formatEntityName !== 'function') {
+  if (
+    !hass ||
+    typeof (hass as { formatEntityName?: unknown }).formatEntityName !==
+      'function'
+  ) {
     return false;
   }
   return atLeastVersion(hass, 2026, 4);
@@ -30,11 +34,11 @@ function supportsEntityNames(hass: HomeAssistant): boolean {
 
 /**
  * The `entity_name` selector, which lets users compose a name out of registry
- * parts in the visual editor, was added in HA 2025.11. Older versions get a
- * plain text field instead.
+ * parts in the visual editor, is only offered where the card can resolve the
+ * result. Older versions get a plain text field instead.
  */
 export function nameSelector(hass: HomeAssistant | undefined): object {
-  return hass && atLeastVersion(hass, 2025, 11) ? { entity_name: {} } : { text: {} };
+  return hass && supportsEntityNames(hass) ? { entity_name: {} } : { text: {} };
 }
 
 type HassWithEntityNames = HomeAssistant & {
@@ -78,7 +82,7 @@ export default function computeEntityName(
   stateObj: HassEntity | undefined,
   name: EntityName | undefined,
 ): string {
-  // A configured empty name has always meant "use Home Assistant's name", but
+  // An empty name means "use Home Assistant's name", but
   // formatEntityName returns any string verbatim - including the empty one, which
   // would blank the label. Normalise it to undefined so the formatter composes.
   if (name === '') name = undefined;

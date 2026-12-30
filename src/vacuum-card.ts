@@ -109,8 +109,8 @@ export class VacuumCard extends LitElement {
   protected updated(changedProps: PropertyValues) {
     if (
       changedProps.get('hass') &&
-      changedProps.get('hass').states[this.config.entity].state !==
-        this.hass.states[this.config.entity].state
+      changedProps.get('hass').states[this.config.entity]?.state !==
+        this.hass.states[this.config.entity]?.state
     ) {
       this.requestInProgress = false;
     }
@@ -418,9 +418,11 @@ export class VacuumCard extends LitElement {
 
     return html`
       <div class="status">
-        ${this.requestInProgress
-          ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
-          : nothing}
+        ${
+          this.requestInProgress
+            ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
+            : nothing
+        }
         <span class="status-text" alt=${localizedStatus}>
           ${localizedStatus}
         </span>
