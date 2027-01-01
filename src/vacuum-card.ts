@@ -15,6 +15,7 @@ import get from 'lodash/get';
 import localize from './localize';
 import styles from './styles.css';
 import buildConfig from './config';
+import computeEntityName, { entityNamesChanged } from './entity-name';
 import {
   Template,
   VacuumCardAction,
@@ -99,14 +100,17 @@ export class VacuumCard extends LitElement {
   }
 
   public shouldUpdate(changedProps: PropertyValues): boolean {
-    return hasConfigOrEntityChanged(this, changedProps, false);
+    if (hasConfigOrEntityChanged(this, changedProps, false)) {
+      return true;
+    }
+    return entityNamesChanged(changedProps.get('hass'), this.hass);
   }
 
   protected updated(changedProps: PropertyValues) {
     if (
       changedProps.get('hass') &&
-      changedProps.get('hass').states[this.config.entity].state !==
-        this.hass.states[this.config.entity].state
+      changedProps.get('hass').states[this.config.entity]?.state !==
+        this.hass.states[this.config.entity]?.state
     ) {
       this.requestInProgress = false;
     }
@@ -394,13 +398,13 @@ export class VacuumCard extends LitElement {
   }
 
   private renderName(): Template {
-    const { friendly_name } = this.getAttributes(this.entity);
-
     if (!this.config.show_name) {
       return nothing;
     }
 
-    return html` <div class="vacuum-name">${friendly_name}</div> `;
+    const name = computeEntityName(this.hass, this.entity, this.config.name);
+
+    return html` <div class="vacuum-name">${name}</div> `;
   }
 
   private renderStatus(): Template {
@@ -414,9 +418,11 @@ export class VacuumCard extends LitElement {
 
     return html`
       <div class="status">
-        ${this.requestInProgress
-          ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
-          : nothing}
+        ${
+          this.requestInProgress
+            ? html`<ha-spinner class="status-spinner" size="tiny"></ha-spinner>`
+            : nothing
+        }
         <span class="status-text" alt=${localizedStatus}>
           ${localizedStatus}
         </span>
